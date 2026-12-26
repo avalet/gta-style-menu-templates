@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GTA-Style Menu Template Gallery (T01–T08)</title>
+  <title>Game Menu Template Gallery — 5 Genres (24 Templates)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,900&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -19,14 +19,16 @@
       --pink: #ff4fa3;
       --aqua: #00f5d4;
       --peach: #ffb347;
+      --accent: #ff4fa3;
+      --accent-soft: rgba(255, 79, 163, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
-        radial-gradient(circle at 12% 0%, rgba(255, 79, 163, 0.14), transparent 36%),
-        radial-gradient(circle at 92% 8%, rgba(0, 245, 212, 0.10), transparent 34%),
+        radial-gradient(circle at 12% 0%, rgba(255, 79, 163, 0.13), transparent 36%),
+        radial-gradient(circle at 92% 8%, rgba(0, 245, 212, 0.09), transparent 34%),
         var(--bg);
       color: var(--text);
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -38,7 +40,7 @@
     .wrap {
       max-width: 1380px;
       margin: 0 auto;
-      padding: 40px 24px 72px;
+      padding: 38px 24px 72px;
     }
 
     header {
@@ -47,9 +49,9 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 20px;
-      padding-bottom: 28px;
+      padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 34px;
+      margin-bottom: 22px;
     }
 
     .kicker {
@@ -75,7 +77,7 @@
     h1 span { color: var(--pink); }
 
     .subtitle {
-      max-width: 680px;
+      max-width: 700px;
       margin-top: 10px;
       color: var(--muted);
       font-size: 15px;
@@ -93,6 +95,94 @@
       white-space: nowrap;
     }
 
+    /* 5-Genre Tab Bar (+ All View) */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: rgba(247, 244, 250, 0.78);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.28);
+      background: var(--surface-hi);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.is-active {
+      color: #0b0a10;
+      background: var(--tab-accent, var(--pink));
+      border-color: var(--tab-accent, var(--pink));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: inherit;
+    }
+
+    .tab-btn.is-active .tab-count {
+      background: rgba(11, 10, 16, 0.20);
+    }
+
+    /* Per-Tab Genre Intro Banner */
+    .genre-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+    }
+
+    .genre-banner-copy {
+      font-size: 14px;
+      color: rgba(247, 244, 250, 0.88);
+    }
+
+    .genre-banner-copy strong {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .genre-banner-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -101,7 +191,7 @@
 
     @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
-      .wrap { padding: 28px 16px 56px; }
+      .wrap { padding: 26px 16px 56px; }
     }
 
     .card {
@@ -116,8 +206,8 @@
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: var(--border-hi);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 79, 163, 0.10);
+      border-color: var(--card-accent, var(--border-hi));
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
     .thumb-btn {
@@ -142,20 +232,38 @@
 
     .card:hover .thumb-btn img { transform: scale(1.03); }
 
-    .code-badge {
+    .badge-row {
       position: absolute;
       top: 12px;
       left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .code-badge,
+    .genre-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.10em;
       color: #fff;
       background: rgba(11, 10, 16, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.26);
       border-radius: 6px;
       padding: 4px 9px;
       backdrop-filter: blur(8px);
+    }
+
+    .genre-badge {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--aqua));
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
     .zoom-tag {
@@ -271,6 +379,11 @@
 
     .meta-val { color: rgba(247, 244, 250, 0.88); }
 
+    .layout-val {
+      font-weight: 600;
+      color: var(--card-accent, var(--peach));
+    }
+
     footer {
       margin-top: 44px;
       padding-top: 20px;
@@ -302,7 +415,7 @@
       justify-content: center;
       gap: 14px;
       padding: 20px;
-      background: rgba(6, 5, 10, 0.94);
+      background: rgba(6, 5, 10, 0.95);
       backdrop-filter: blur(14px);
     }
 
@@ -383,21 +496,24 @@
   <div class="wrap">
     <header>
       <div>
-        <div class="kicker">Antigravity Skill Reference &bull; /gta-style-menu</div>
+        <div class="kicker">Antigravity Skill Reference &bull; /gta-style-menu &bull; 5 Genres &bull; 24 Templates</div>
         <h1>Menu Template <span>Gallery</span></h1>
         <p class="subtitle">
-          Eight radically different GTA-style start menu &amp; 2.5D parallax loading screen directions.
-          Click any preview to inspect full-screen, then reply with 1–2 style codes (e.g. <strong>T01</strong> or <strong>T06 + T08</strong>) when summoned.
+          Browse 24 distinct game start-menu &amp; loading-screen directions across <strong>5 radically different genres and layout architectures</strong>.
+          Click any card to zoom full-screen, then reply with 1–2 codes (e.g. <strong>T01</strong>, <strong>R02</strong>, <strong>H01 + A03</strong>) when summoned.
         </p>
       </div>
       <div class="hint-pill">Click image to zoom &bull; ← → navigate &bull; Esc close</div>
     </header>
 
+    <nav id="tabs" class="tabs-bar" role="tablist" aria-label="Menu genre tabs"></nav>
+    <div id="genre-banner" class="genre-banner" aria-live="polite"></div>
+
     <main id="grid" class="grid" aria-label="Menu style templates"></main>
 
     <footer>
-      <div>Created for the <code>/gta-style-menu</code> global skill (Dublin 3D methodology).</div>
-      <div>Every custom menu is built with real typography, counter-moving 2.5D parallax, keyboard/touch controls &amp; 4 preview options.</div>
+      <div>Created for the <code>/gta-style-menu</code> global skill (Dublin 3D 2.5D parallax &amp; multi-genre menu architecture).</div>
+      <div>Every custom menu is built with real HTML/CSS typography, animated transitions, keyboard/touch controls &amp; 4 preview options.</div>
     </footer>
   </div>
 
@@ -418,81 +534,263 @@
   </div>
 
   <script>
-    const TEMPLATES = [
+    const TABS = [
       {
-        code: 'T01',
-        name: "Neon Vice '86",
-        img: './assets/t01_neon_vice.webp',
+        id: 'gta',
+        label: 'GTA & Open-World',
+        short: 'GTA',
+        accent: '#ff4fa3',
+        banner: 'Right-side hero character cutout paired with bottom-left zero-box console typography and 2.5D counter-moving parallax.',
+        tag: 'Hero Cutout + Lower-Left Menu',
+      },
+      {
+        id: 'rpg',
+        label: 'Fantasy & RPG',
+        short: 'Fantasy / RPG',
+        accent: '#e0b865',
+        banner: 'Centered mythic symmetry, split open-codex book panels, horizontal starlight ribbons, and beveled 16-bit command boxes.',
+        tag: 'Symmetry • Codex • Ribbon • Command Box',
+      },
+      {
+        id: 'horror',
+        label: 'Horror & Thriller',
+        short: 'Horror',
+        accent: '#ef4444',
+        banner: 'Diegetic VHS camcorder OSD, right-aligned redacted Swiss dossiers, chiaroscuro low bars, and deep-sea phosphor visor HUDs.',
+        tag: 'Diegetic OSD • Redacted Dossier • Visor HUD',
+      },
+      {
+        id: 'cozy',
+        label: 'Cozy & Indie',
+        short: 'Cozy / Indie',
+        accent: '#7cd992',
+        banner: 'Hanging stitched paper tags, frosted warm-cream left sidebars, flat-vector pill horizons, and airy floating architectural islands.',
+        tag: 'Paper Tags • Frosted Sidebar • Floating Pills',
+      },
+      {
+        id: 'arcade',
+        label: 'Arcade, Racing & Sci-Fi',
+        short: 'Arcade / Sci-Fi',
+        accent: '#00e5ff',
+        banner: 'Slanted bottom motorsport card decks, centered 1984 coin-op CRT screens, curved mech visor arcs, and diagonal broadcast bento grids.',
+        tag: 'Slanted Deck • CRT • Curved Arc • Bento Grid',
+      },
+      {
+        id: 'all',
+        label: 'All Styles',
+        short: 'All',
+        accent: '#b49bff',
+        banner: 'Comparing all 24 menu templates side-by-side across GTA/Open-World, Fantasy/RPG, Horror/Thriller, Cozy/Indie, and Arcade/Sci-Fi.',
+        tag: '5 Genres • 24 Layouts',
+      },
+    ];
+
+    const TEMPLATES = [
+      // TAB 1: GTA & Open-World (T01–T08)
+      {
+        tab: 'gta', code: 'T01', name: "Neon Vice '86", img: './assets/t01_neon_vice.webp',
+        layout: 'Right Hero Cutout + Lower-Left Laser-Tick',
         pitch: '1980s twilight coastal skyline, glowing magenta cursive stacked under bold italic white block type, leather-jacket hero cutout, and a glowing laser-tick bare-text menu.',
         palette: ['#ff4fa3', '#00f5d4', '#ffb347', '#12061e'],
         fonts: 'Montserrat 900 Italic + Pacifico + Outfit',
         motion: '8.2s counter-moving parallax, neon laser tick, floating hero cutout',
       },
       {
-        code: 'T02',
-        name: "West Coast '92",
-        img: './assets/t02_west_coast.webp',
+        tab: 'gta', code: 'T02', name: "West Coast '92", img: './assets/t02_west_coast.webp',
+        layout: 'Diagonal Ink-Panel Collage + Slanted List',
         pitch: 'Golden-orange California palm sunset layered inside bold black-ink graphic-novel collage panels with thick outlined display type and warm amber bare-text menu items.',
         palette: ['#ff8c2b', '#ffd166', '#1b130e', '#fff3d6'],
         fonts: 'Anton / Impact + Oswald',
         motion: 'Sliding diagonal comic panels, crisp ink reveals, warm amber pulse',
       },
       {
-        code: 'T03',
-        name: "Liberty Noir '08",
-        img: './assets/t03_liberty_noir.webp',
+        tab: 'gta', code: 'T03', name: "Liberty Noir '08", img: './assets/t03_liberty_noir.webp',
+        layout: 'Atmospheric Split + Vertical Amber Rule',
         pitch: 'Rain-slicked monochrome concrete metropolis at midnight with subtle amber sodium highlights, moody trench-coat silhouette, and stark Swiss condensed minimalism.',
         palette: ['#d8dde3', '#e09f3e', '#0e1318', '#334155'],
         fonts: 'Barlow Condensed 800 + Inter',
         motion: 'Slow atmospheric drift, subtle rain shimmer, vertical amber rule tick',
       },
       {
-        code: 'T04',
-        name: "Neo-Tokyo Cyber '99",
-        img: './assets/t04_neotokyo_cyber.webp',
+        tab: 'gta', code: 'T04', name: "Neo-Tokyo Cyber '99", img: './assets/t04_neotokyo_cyber.webp',
+        layout: 'Indexed 01–05 Brutalist Console Rules',
         pitch: 'Rain-drenched holographic Tokyo back alley in electric cyan and acid vermilion, chrome-edged geometric title, and an indexed 01–05 brutalist console menu.',
         palette: ['#00f0ff', '#ff3d2e', '#0b0f26', '#e6f7ff'],
         fonts: 'Orbitron / Chakra Petch + JetBrains Mono',
         motion: 'Sharp horizontal scanline wipe, vermilion index bar, parallax rail layers',
       },
       {
-        code: 'T05',
-        name: 'Frontier Western',
-        img: './assets/t05_frontier_western.webp',
+        tab: 'gta', code: 'T05', name: 'Frontier Western', img: './assets/t05_frontier_western.webp',
+        layout: 'Silkscreen Poster Frame + Rider Horizon',
         pitch: 'Dusty red-rock canyon silkscreen poster in crimson, terracotta, and aged parchment with weathered woodblock serif typography and a lone rider silhouette.',
         palette: ['#c83e2b', '#f2dec1', '#26130e', '#c59b43'],
         fonts: 'Rye / Playfair Display 900 + Crimson Pro',
         motion: 'Ultra-slow filmic pan, ink vignette crossfade, brass diamond marker',
       },
       {
-        code: 'T06',
-        name: 'Riviera Heist',
-        img: './assets/t06_riviera_heist.webp',
+        tab: 'gta', code: 'T06', name: 'Riviera Heist', img: './assets/t06_riviera_heist.webp',
+        layout: 'Editorial Hairline Serif + Tuxedo Hero',
         pitch: 'High-fashion Mediterranean dusk harbor with yachts and cliffside villas, razor-minimal luxury editorial serif wordmark, champagne-gold hairlines, and tuxedo spy hero.',
         palette: ['#d4af6a', '#faf6f0', '#0b1b30', '#8c5867'],
         fonts: 'Cormorant Garamond 600 + Montserrat 500',
         motion: 'Silky slow zoom, hairline rule draw-in, whisper-quiet gold dot cursor',
       },
       {
-        code: 'T07',
-        name: 'Street Art Comic',
-        img: './assets/t07_street_art.webp',
+        tab: 'gta', code: 'T07', name: 'Street Art Comic', img: './assets/t07_street_art.webp',
+        layout: 'Halftone Pop-Art + Skewed Tape Banners',
         pitch: 'Explosive halftone pop-art rooftops slashed with electric yellow, acid lime, and hot magenta graffiti, bold skewed zine lettering, and tilted tape-banner menu strips.',
         palette: ['#ffe600', '#9eff00', '#ff2d95', '#0e0e10'],
         fonts: 'Bangers / Rubik Mono One + Space Grotesk',
         motion: 'Snappy skewed snap-ins, comic halftone drift, energetic hero tilt',
       },
       {
-        code: 'T08',
-        name: 'Brutalist Sci-Fi',
-        img: './assets/t08_brutalist_scifi.webp',
+        tab: 'gta', code: 'T08', name: 'Brutalist Sci-Fi', img: './assets/t08_brutalist_scifi.webp',
+        layout: 'Architectural Hairline Frame + Nomad',
         pitch: 'Colossal concrete megastructures emerging through burnt-orange atmospheric dust haze beneath an orbital ring, with ultra-tracked geometric type and a lone nomad.',
         palette: ['#e07a3f', '#f4efe6', '#161412', '#6b584c'],
         fonts: 'Syncopate / Space Grotesk 700 + IBM Plex Mono',
         motion: 'Monumental slow parallax, dust-veil crossfade, square copper cursor',
       },
+
+      // TAB 2: Fantasy & RPG (R01–R04)
+      {
+        tab: 'rpg', code: 'R01', name: 'Elden Relic', img: './assets/r01_elden_relic.webp',
+        layout: 'Centered Monumental Symmetry',
+        pitch: 'Gothic cathedral ruins beneath a molten-gold solar eclipse with a kneeling knight dead-center, engraved filigree serif logo, and symmetrically centered bare-text commands.',
+        palette: ['#d9aa4b', '#171513', '#5c4d3c', '#ede3cf'],
+        fonts: 'Cinzel 600 + Cormorant Garamond',
+        motion: 'Rising ember particles, slow eclipse halo pulse, gold diamond fade',
+      },
+      {
+        tab: 'rpg', code: 'R02', name: 'Illuminated Grimoire', img: './assets/r02_illuminated_grimoire.webp',
+        layout: 'Split Open-Codex Parchment Folio (60/40)',
+        pitch: 'Hand-painted Ghibli watercolor floating sky islands paired with an ornate gilded botanical parchment book page on the right and a crimson wax-seal chapter cursor.',
+        palette: ['#f0e1c4', '#8f2424', '#c29b48', '#5f9cb3'],
+        fonts: 'Uncial Antiqua / EB Garamond',
+        motion: 'Gentle drifting clouds, page-turn slide reveal, wax-seal hover stamp',
+      },
+      {
+        tab: 'rpg', code: 'R03', name: 'Astral Constellation', img: './assets/r03_astral_constellation.webp',
+        layout: 'Centered Astrolabe + Bottom Horizontal Ribbon',
+        pitch: 'Marble observatory floating above rose-gold twilight clouds beneath golden concentric astrolabe rings, anchored by a whisper-thin bottom horizontal starlight menu.',
+        palette: ['#e6c57a', '#1b2040', '#9f82a8', '#fff8eb'],
+        fonts: 'Cinzel Decorative + Josefin Sans',
+        motion: 'Slow rotating astrolabe rings, twinkling star dots, luminous underline glide',
+      },
+      {
+        tab: 'rpg', code: 'R04', name: 'Pixel Kingdom 16-Bit', img: './assets/r04_pixel_kingdom.webp',
+        layout: 'Centered Beveled Royal-Blue Command Box',
+        pitch: 'HD-2D tilt-shift harbor castle town bathed in golden sunset god-rays, ornate pixel-serif title, and a classic gold-trimmed royal-blue command window with white-glove cursor.',
+        palette: ['#183482', '#e5b84b', '#fff5dc', '#c96f3b'],
+        fonts: 'Press Start 2P / Silkscreen + Pixel Serif',
+        motion: 'Volumetric cloud shimmer, bobbing lantern glow, snappy pixel cursor hop',
+      },
+
+      // TAB 3: Horror & Thriller (H01–H04)
+      {
+        tab: 'horror', code: 'H01', name: "Analog VHS '94", img: './assets/h01_analog_vhs.webp',
+        layout: 'Diegetic CRT Camcorder OSD Overlay',
+        pitch: 'Foggy woods cabin caught in a flashlight beam under authentic CRT scanlines, tracking static bar, chromatic aberration, blinking ● REC indicator, and VCR monospace commands.',
+        palette: ['#e5e7eb', '#ff2e2e', '#1a2420', '#70857c'],
+        fonts: 'VT323 / VCR OSD Mono',
+        motion: 'Jittering tracking noise band, blinking REC light, occasional VHS glitch flicker',
+      },
+      {
+        tab: 'horror', code: 'H02', name: 'Clinical Case File', img: './assets/h02_clinical_case_file.webp',
+        layout: 'Right-Aligned Swiss Index + Redaction Bar',
+        pitch: 'Brutalist concrete corridor drenched in crimson emergency strips with a classified dossier stamp top-left and stark right-aligned index commands slashed by red tape.',
+        palette: ['#dc2626', '#f2efe9', '#141517', '#524949'],
+        fonts: 'Barlow Condensed 900 + IBM Plex Mono',
+        motion: 'Crisp typewriter stamp reveal, sliding redaction highlight bar, grain loop',
+      },
+      {
+        tab: 'horror', code: 'H03', name: 'Gothic Candlelight', img: './assets/h03_gothic_candlelight.webp',
+        layout: 'Low-Anchored Chiaroscuro Horizontal Bar',
+        pitch: 'Rain-lashed Victorian mansion foyer lit by flickering candelabra and distant blue lightning, distressed ivory serif title above, and a quiet horizontal bar tucked in shadow.',
+        palette: ['#e8decb', '#d4a14c', '#0b0e12', '#4a607a'],
+        fonts: 'Cormorant Garamond / Playfair Display',
+        motion: 'Subtle candle flicker glow, periodic distant lightning flash, rain streaks',
+      },
+      {
+        tab: 'horror', code: 'H04', name: 'Abyssal Sonar', img: './assets/h04_abyssal_sonar.webp',
+        layout: 'Curved Submarine Visor + Top-Right Stack',
+        pitch: 'Pitch-black ocean trench viewed through a riveted viewport illuminating a sunken ship bow, phosphor-green depth ticks around the glass, and amber terminal commands top-right.',
+        palette: ['#82e8a0', '#f0a23a', '#060c0e', '#263a3e'],
+        fonts: 'Share Tech Mono / JetBrains Mono',
+        motion: 'Drifting marine snow, slow floodlight sway, subtle sonar ping sweep',
+      },
+
+      // TAB 4: Cozy & Indie (C01–C04)
+      {
+        tab: 'cozy', code: 'C01', name: 'Papercraft Diorama', img: './assets/c01_papercraft_diorama.webp',
+        layout: 'Centered Hanging Stitched Paper Tags',
+        pitch: 'Tactile sunlit felt-and-cardstock hillside village with miniature windmills and cotton clouds, chunky cut-paper title, and stitched rounded paper-tag buttons along the bottom.',
+        palette: ['#e46952', '#f7ebd1', '#6f9b6e', '#9dc6d8'],
+        fonts: 'Fredoka 700 + Nunito 800',
+        motion: 'Spinning cardboard windmills, gently swinging twine tags, bouncy hover lift',
+      },
+      {
+        tab: 'cozy', code: 'C02', name: 'Botanical Tea House', img: './assets/c02_botanical_tea_house.webp',
+        layout: 'Frosted Warm-Cream Left Sidebar (28%)',
+        pitch: 'Rainy Kyoto cafe window with steaming matcha and a sleeping ginger cat framed beside a serene frosted-cream vertical sidebar holding botanical serif links and a leaf dot.',
+        palette: ['#f6f0de', '#3b5239', '#d28f52', '#9fb3a0'],
+        fonts: 'Lora / Fraunces + Inter',
+        motion: 'Soft rising steam wisps, gliding window raindrops, gentle botanical fade-in',
+      },
+      {
+        tab: 'cozy', code: 'C03', name: 'Risograph Postcard', img: './assets/c03_risograph_postcard.webp',
+        layout: 'Layered Horizon Poster + Bottom Pill Bar',
+        pitch: 'Mid-century national-park flat-vector pine ridges fading from amber-coral sky into deep forest green with a ridge fire tower and clean centered pill buttons below.',
+        palette: ['#e8b64d', '#cf7a63', '#1d3c40', '#f7ecd4'],
+        fonts: 'Futura / Jost 600',
+        motion: 'Multi-plane ridge parallax drift, soft warm grain, solid gold pill focus',
+      },
+      {
+        tab: 'cozy', code: 'C04', name: 'Isometric Toybox', img: './assets/c04_isometric_toybox.webp',
+        layout: 'Architectural Whitespace + Floating Buttons',
+        pitch: 'Pastel Mediterranean miniature island floating in calm sky-blue mist with minimalist top-left geometric title and tactile matte-white rounded buttons floating bottom-center.',
+        palette: ['#de8669', '#ffffff', '#324856', '#cde6ee'],
+        fonts: 'DM Sans / Plus Jakarta Sans',
+        motion: 'Weightless slow island bob, soft contact shadow shift, crisp button press',
+      },
+
+      // TAB 5: Arcade, Racing & Sci-Fi (A01–A04)
+      {
+        tab: 'arcade', code: 'A01', name: 'Midnight Drift', img: './assets/a01_midnight_drift.webp',
+        layout: 'Slanted Bottom Parallelogram Card Deck',
+        pitch: 'Widebody crimson JDM sports car on a rain-slicked Tokyo expressway, sharp italic motorsport logo top-left, and 4 slanted glassmorphic bottom cards topped with RPM redline bars.',
+        palette: ['#e62e3d', '#ff9e2c', '#10141c', '#f4f6fa'],
+        fonts: 'Chakra Petch 700 Italic + Barlow',
+        motion: 'Passing tunnel bokeh, card tilt & redline RPM sweep on hover',
+      },
+      {
+        tab: 'arcade', code: 'A02', name: '1984 Coin-Op CRT', img: './assets/a02_coin_op_crt.webp',
+        layout: 'Centered Attract-Screen + Credit Readout',
+        pitch: 'Glowing synthwave wireframe grid and starfighter inside a curved CRT monitor bezel, dazzling airbrushed chrome logo, centered pixel menu, and blinking CREDIT 02 readout.',
+        palette: ['#00e5ff', '#ff2e9a', '#ffd93d', '#090616'],
+        fonts: 'Press Start 2P + Ruslan / Chrome Display',
+        motion: 'Scrolling perspective neon grid, blinking coin-op star, CRT phosphor glow',
+      },
+      {
+        tab: 'arcade', code: 'A03', name: 'Mech Visor HUD', img: './assets/a03_mech_visor_hud.webp',
+        layout: 'Curved Panoramic Arc + Top-Right Stencil',
+        pitch: 'Weathered bipedal mecha in a misty industrial hangar bay framed by curved amber-and-ice-blue targeting arcs, military stencil title top-right, and angled left-arc sortie buttons.',
+        palette: ['#f59e0b', '#7dd3fc', '#1e2629', '#cbd5e1'],
+        fonts: 'Rajdhani 700 + Share Tech Mono',
+        motion: 'Rising hangar steam, rotating calibration ticks, amber optic lock-on pulse',
+      },
+      {
+        tab: 'arcade', code: 'A04', name: 'Arena Broadcast', img: './assets/a04_arena_broadcast.webp',
+        layout: 'Diagonal TV-Broadcast Bento Dashboard Grid',
+        pitch: 'Floodlit night stadium with kinetic blurred athletes on the left and a sleek angled obsidian & electric-lime bento-tile dashboard grid anchored by a bold QUICK MATCH hero tile.',
+        palette: ['#c8ff00', '#16202a', '#ffffff', '#2e4a54'],
+        fonts: 'Teko / Barlow Condensed 900 Italic + Outfit',
+        motion: 'Sweeping stadium floodlights, snappy angled tile pop, lime energy glint',
+      },
     ];
 
+    const tabsEl = document.getElementById('tabs');
+    const bannerEl = document.getElementById('genre-banner');
     const grid = document.getElementById('grid');
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lb-img');
@@ -500,7 +798,16 @@
     const lbName = document.getElementById('lb-name');
     const lbCaption = document.getElementById('lb-caption');
     const lbCopy = document.getElementById('lb-copy');
+
+    let currentTab = 'gta';
+    let visibleList = [];
     let activeIdx = 0;
+
+    function tabFromHash() {
+      const m = (window.location.hash || '').match(/tab=([a-z]+)/);
+      if (m && TABS.some((t) => t.id === m[1])) return m[1];
+      return 'gta';
+    }
 
     function copyText(text, btn) {
       const done = () => {
@@ -516,52 +823,112 @@
       }
     }
 
+    function getTabMeta(id) {
+      return TABS.find((t) => t.id === id) || TABS[0];
+    }
+
     function openLightbox(idx) {
-      activeIdx = (idx + TEMPLATES.length) % TEMPLATES.length;
-      const t = TEMPLATES[activeIdx];
+      if (!visibleList.length) return;
+      activeIdx = (idx + visibleList.length) % visibleList.length;
+      const t = visibleList[activeIdx];
       lbImg.src = t.img;
       lbImg.alt = `${t.code} ${t.name} menu template`;
       lbCode.textContent = t.code;
       lbName.textContent = t.name;
-      lbCaption.textContent = `${t.pitch}  •  Fonts: ${t.fonts}  •  Motion: ${t.motion}`;
+      lbCaption.textContent = `Layout: ${t.layout}  •  ${t.pitch}  •  Fonts: ${t.fonts}  •  Motion: ${t.motion}`;
       lb.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
-    function closeLightbox() { lb.classList.add('hidden'); }
+    function closeLightbox() {
+      lb.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
 
-    TEMPLATES.forEach((t, idx) => {
-      const card = document.createElement('article');
-      card.className = 'card';
-      const swatchesHtml = t.palette.map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join('');
-      card.innerHTML = `
-        <button type="button" class="thumb-btn" aria-label="Zoom ${t.code} ${t.name}">
-          <img src="${t.img}" width="1280" height="720" alt="${t.code} — ${t.name} GTA-style menu mockup" loading="${idx < 4 ? 'eager' : 'lazy'}" />
-          <span class="code-badge">${t.code}</span>
-          <span class="zoom-tag">Click to zoom</span>
-        </button>
-        <div class="body">
-          <div class="title-row">
-            <h2>${t.name}</h2>
-            <button type="button" class="copy-btn" aria-label="Copy ${t.code}">Copy ${t.code}</button>
-          </div>
-          <p class="pitch">${t.pitch}</p>
-          <div class="meta">
-            <div class="meta-row"><span class="meta-label">Palette</span><span class="swatches">${swatchesHtml}</span></div>
-            <div class="meta-row"><span class="meta-label">Type</span><span class="meta-val">${t.fonts}</span></div>
-            <div class="meta-row"><span class="meta-label">Motion</span><span class="meta-val">${t.motion}</span></div>
-          </div>
-        </div>
+    function renderTabs() {
+      tabsEl.innerHTML = '';
+      TABS.forEach((tab) => {
+        const count = tab.id === 'all'
+          ? TEMPLATES.length
+          : TEMPLATES.filter((t) => t.tab === tab.id).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.setAttribute('aria-selected', String(tab.id === currentTab));
+        btn.className = `tab-btn${tab.id === currentTab ? ' is-active' : ''}`;
+        btn.style.setProperty('--tab-accent', tab.accent);
+        btn.innerHTML = `<span>${tab.label}</span><span class="tab-count">${count}</span>`;
+        btn.addEventListener('click', () => {
+          currentTab = tab.id;
+          window.history.replaceState(null, '', `#tab=${tab.id}`);
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function render() {
+      const meta = getTabMeta(currentTab);
+      document.documentElement.style.setProperty('--accent', meta.accent);
+      renderTabs();
+
+      bannerEl.innerHTML = `
+        <div class="genre-banner-copy"><strong>${meta.label}:</strong>${meta.banner}</div>
+        <div class="genre-banner-tag">${meta.tag}</div>
       `;
-      card.querySelector('.thumb-btn').addEventListener('click', () => openLightbox(idx));
-      card.querySelector('.copy-btn').addEventListener('click', (e) => copyText(t.code, e.currentTarget));
-      grid.appendChild(card);
-    });
+
+      visibleList = currentTab === 'all'
+        ? TEMPLATES.slice()
+        : TEMPLATES.filter((t) => t.tab === currentTab);
+
+      grid.innerHTML = '';
+      visibleList.forEach((t, idx) => {
+        const tMeta = getTabMeta(t.tab);
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.style.setProperty('--card-accent', tMeta.accent);
+        const swatchesHtml = t.palette.map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join('');
+        card.innerHTML = `
+          <button type="button" class="thumb-btn" aria-label="Zoom ${t.code} ${t.name}">
+            <img src="${t.img}" width="1280" height="720" alt="${t.code} — ${t.name} game menu mockup" loading="${idx < 4 ? 'eager' : 'lazy'}" />
+            <div class="badge-row">
+              <span class="code-badge">${t.code}</span>
+              <span class="genre-badge">${tMeta.short}</span>
+            </div>
+            <span class="zoom-tag">Click to zoom</span>
+          </button>
+          <div class="body">
+            <div class="title-row">
+              <h2>${t.name}</h2>
+              <button type="button" class="copy-btn" aria-label="Copy ${t.code}">Copy ${t.code}</button>
+            </div>
+            <p class="pitch">${t.pitch}</p>
+            <div class="meta">
+              <div class="meta-row"><span class="meta-label">Layout</span><span class="layout-val">${t.layout}</span></div>
+              <div class="meta-row"><span class="meta-label">Palette</span><span class="swatches">${swatchesHtml}</span></div>
+              <div class="meta-row"><span class="meta-label">Type</span><span class="meta-val">${t.fonts}</span></div>
+              <div class="meta-row"><span class="meta-label">Motion</span><span class="meta-val">${t.motion}</span></div>
+            </div>
+          </div>
+        `;
+        card.querySelector('.thumb-btn').addEventListener('click', () => openLightbox(idx));
+        card.querySelector('.copy-btn').addEventListener('click', (e) => copyText(t.code, e.currentTarget));
+        grid.appendChild(card);
+      });
+    }
 
     document.getElementById('lb-prev').addEventListener('click', () => openLightbox(activeIdx - 1));
     document.getElementById('lb-next').addEventListener('click', () => openLightbox(activeIdx + 1));
     document.getElementById('lb-close').addEventListener('click', closeLightbox);
-    lbCopy.addEventListener('click', () => copyText(TEMPLATES[activeIdx].code, lbCopy));
+    lbCopy.addEventListener('click', () => {
+      if (visibleList[activeIdx]) copyText(visibleList[activeIdx].code, lbCopy);
+    });
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+
+    window.addEventListener('hashchange', () => {
+      currentTab = tabFromHash();
+      render();
+    });
 
     window.addEventListener('keydown', (e) => {
       if (lb.classList.contains('hidden')) return;
@@ -569,6 +936,9 @@
       else if (e.key === 'ArrowRight') openLightbox(activeIdx + 1);
       else if (e.key === 'ArrowLeft') openLightbox(activeIdx - 1);
     });
+
+    currentTab = tabFromHash();
+    render();
   </script>
 </body>
 </html>
