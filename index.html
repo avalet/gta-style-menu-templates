@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTA-Style Menu Template Gallery (T01–T08)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,900&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a10;
+      --surface: #14121c;
+      --surface-hi: #1b1826;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(255, 79, 163, 0.55);
+      --text: #f7f4fa;
+      --muted: rgba(247, 244, 250, 0.68);
+      --pink: #ff4fa3;
+      --aqua: #00f5d4;
+      --peach: #ffb347;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 79, 163, 0.14), transparent 36%),
+        radial-gradient(circle at 92% 8%, rgba(0, 245, 212, 0.10), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--aqua);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    h1 span { color: var(--pink); }
+
+    .subtitle {
+      max-width: 680px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hint-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--peach);
+      background: rgba(255, 179, 71, 0.10);
+      border: 1px solid rgba(255, 179, 71, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 28px 16px 56px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 79, 163, 0.10);
+    }
+
+    .thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      padding: 0;
+      background: #09080d;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .card:hover .thumb-btn img { transform: scale(1.03); }
+
+    .code-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #fff;
+      background: rgba(11, 10, 16, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 6px;
+      padding: 4px 9px;
+      backdrop-filter: blur(8px);
+    }
+
+    .zoom-tag {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(11, 10, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 4px 10px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .card:hover .zoom-tag { opacity: 1; }
+
+    .body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+
+    .copy-btn {
+      appearance: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--aqua);
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(0, 245, 212, 0.2);
+      border-color: var(--aqua);
+    }
+
+    .copy-btn.copied {
+      color: #0b0a10;
+      background: var(--aqua);
+    }
+
+    .pitch {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12.5px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      min-width: 68px;
+    }
+
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .meta-val { color: rgba(247, 244, 250, 0.88); }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: rgba(247, 244, 250, 0.55);
+    }
+
+    footer code {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--pink);
+      background: rgba(255, 79, 163, 0.10);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+      background: rgba(6, 5, 10, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .lightbox.hidden { display: none; }
+
+    .lb-img-wrap {
+      position: relative;
+      max-width: min(94vw, 1360px);
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      display: block;
+    }
+
+    .lb-bar {
+      width: min(94vw, 1360px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lb-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .lb-title span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--aqua);
+      margin-right: 8px;
+    }
+
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      appearance: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 7px 13px;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .lb-caption {
+      width: min(94vw, 1360px);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">Antigravity Skill Reference &bull; /gta-style-menu</div>
+        <h1>Menu Template <span>Gallery</span></h1>
+        <p class="subtitle">
+          Eight radically different GTA-style start menu &amp; 2.5D parallax loading screen directions.
+          Click any preview to inspect full-screen, then reply with 1–2 style codes (e.g. <strong>T01</strong> or <strong>T06 + T08</strong>) when summoned.
+        </p>
+      </div>
+      <div class="hint-pill">Click image to zoom &bull; ← → navigate &bull; Esc close</div>
+    </header>
+
+    <main id="grid" class="grid" aria-label="Menu style templates"></main>
+
+    <footer>
+      <div>Created for the <code>/gta-style-menu</code> global skill (Dublin 3D methodology).</div>
+      <div>Every custom menu is built with real typography, counter-moving 2.5D parallax, keyboard/touch controls &amp; 4 preview options.</div>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Template preview lightbox">
+    <div class="lb-bar">
+      <div class="lb-title"><span id="lb-code">T01</span><em id="lb-name" style="font-style:normal"></em></div>
+      <div class="lb-controls">
+        <button type="button" id="lb-copy" class="copy-btn">Copy Code</button>
+        <button type="button" id="lb-prev" class="lb-btn" aria-label="Previous template">← Prev</button>
+        <button type="button" id="lb-next" class="lb-btn" aria-label="Next template">Next →</button>
+        <button type="button" id="lb-close" class="lb-btn" aria-label="Close lightbox">✕ Esc</button>
+      </div>
+    </div>
+    <div class="lb-img-wrap">
+      <img id="lb-img" width="1280" height="720" alt="" />
+    </div>
+    <div id="lb-caption" class="lb-caption"></div>
+  </div>
+
+  <script>
+    const TEMPLATES = [
+      {
+        code: 'T01',
+        name: "Neon Vice '86",
+        img: './assets/t01_neon_vice.webp',
+        pitch: '1980s twilight coastal skyline, glowing magenta cursive stacked under bold italic white block type, leather-jacket hero cutout, and a glowing laser-tick bare-text menu.',
+        palette: ['#ff4fa3', '#00f5d4', '#ffb347', '#12061e'],
+        fonts: 'Montserrat 900 Italic + Pacifico + Outfit',
+        motion: '8.2s counter-moving parallax, neon laser tick, floating hero cutout',
+      },
+      {
+        code: 'T02',
+        name: "West Coast '92",
+        img: './assets/t02_west_coast.webp',
+        pitch: 'Golden-orange California palm sunset layered inside bold black-ink graphic-novel collage panels with thick outlined display type and warm amber bare-text menu items.',
+        palette: ['#ff8c2b', '#ffd166', '#1b130e', '#fff3d6'],
+        fonts: 'Anton / Impact + Oswald',
+        motion: 'Sliding diagonal comic panels, crisp ink reveals, warm amber pulse',
+      },
+      {
+        code: 'T03',
+        name: "Liberty Noir '08",
+        img: './assets/t03_liberty_noir.webp',
+        pitch: 'Rain-slicked monochrome concrete metropolis at midnight with subtle amber sodium highlights, moody trench-coat silhouette, and stark Swiss condensed minimalism.',
+        palette: ['#d8dde3', '#e09f3e', '#0e1318', '#334155'],
+        fonts: 'Barlow Condensed 800 + Inter',
+        motion: 'Slow atmospheric drift, subtle rain shimmer, vertical amber rule tick',
+      },
+      {
+        code: 'T04',
+        name: "Neo-Tokyo Cyber '99",
+        img: './assets/t04_neotokyo_cyber.webp',
+        pitch: 'Rain-drenched holographic Tokyo back alley in electric cyan and acid vermilion, chrome-edged geometric title, and an indexed 01–05 brutalist console menu.',
+        palette: ['#00f0ff', '#ff3d2e', '#0b0f26', '#e6f7ff'],
+        fonts: 'Orbitron / Chakra Petch + JetBrains Mono',
+        motion: 'Sharp horizontal scanline wipe, vermilion index bar, parallax rail layers',
+      },
+      {
+        code: 'T05',
+        name: 'Frontier Western',
+        img: './assets/t05_frontier_western.webp',
+        pitch: 'Dusty red-rock canyon silkscreen poster in crimson, terracotta, and aged parchment with weathered woodblock serif typography and a lone rider silhouette.',
+        palette: ['#c83e2b', '#f2dec1', '#26130e', '#c59b43'],
+        fonts: 'Rye / Playfair Display 900 + Crimson Pro',
+        motion: 'Ultra-slow filmic pan, ink vignette crossfade, brass diamond marker',
+      },
+      {
+        code: 'T06',
+        name: 'Riviera Heist',
+        img: './assets/t06_riviera_heist.webp',
+        pitch: 'High-fashion Mediterranean dusk harbor with yachts and cliffside villas, razor-minimal luxury editorial serif wordmark, champagne-gold hairlines, and tuxedo spy hero.',
+        palette: ['#d4af6a', '#faf6f0', '#0b1b30', '#8c5867'],
+        fonts: 'Cormorant Garamond 600 + Montserrat 500',
+        motion: 'Silky slow zoom, hairline rule draw-in, whisper-quiet gold dot cursor',
+      },
+      {
+        code: 'T07',
+        name: 'Street Art Comic',
+        img: './assets/t07_street_art.webp',
+        pitch: 'Explosive halftone pop-art rooftops slashed with electric yellow, acid lime, and hot magenta graffiti, bold skewed zine lettering, and tilted tape-banner menu strips.',
+        palette: ['#ffe600', '#9eff00', '#ff2d95', '#0e0e10'],
+        fonts: 'Bangers / Rubik Mono One + Space Grotesk',
+        motion: 'Snappy skewed snap-ins, comic halftone drift, energetic hero tilt',
+      },
+      {
+        code: 'T08',
+        name: 'Brutalist Sci-Fi',
+        img: './assets/t08_brutalist_scifi.webp',
+        pitch: 'Colossal concrete megastructures emerging through burnt-orange atmospheric dust haze beneath an orbital ring, with ultra-tracked geometric type and a lone nomad.',
+        palette: ['#e07a3f', '#f4efe6', '#161412', '#6b584c'],
+        fonts: 'Syncopate / Space Grotesk 700 + IBM Plex Mono',
+        motion: 'Monumental slow parallax, dust-veil crossfade, square copper cursor',
+      },
+    ];
+
+    const grid = document.getElementById('grid');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCode = document.getElementById('lb-code');
+    const lbName = document.getElementById('lb-name');
+    const lbCaption = document.getElementById('lb-caption');
+    const lbCopy = document.getElementById('lb-copy');
+    let activeIdx = 0;
+
+    function copyText(text, btn) {
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = `Copied ${text}`;
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1300);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+
+    function openLightbox(idx) {
+      activeIdx = (idx + TEMPLATES.length) % TEMPLATES.length;
+      const t = TEMPLATES[activeIdx];
+      lbImg.src = t.img;
+      lbImg.alt = `${t.code} ${t.name} menu template`;
+      lbCode.textContent = t.code;
+      lbName.textContent = t.name;
+      lbCaption.textContent = `${t.pitch}  •  Fonts: ${t.fonts}  •  Motion: ${t.motion}`;
+      lb.classList.remove('hidden');
+    }
+
+    function closeLightbox() { lb.classList.add('hidden'); }
+
+    TEMPLATES.forEach((t, idx) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const swatchesHtml = t.palette.map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join('');
+      card.innerHTML = `
+        <button type="button" class="thumb-btn" aria-label="Zoom ${t.code} ${t.name}">
+          <img src="${t.img}" width="1280" height="720" alt="${t.code} — ${t.name} GTA-style menu mockup" loading="${idx < 4 ? 'eager' : 'lazy'}" />
+          <span class="code-badge">${t.code}</span>
+          <span class="zoom-tag">Click to zoom</span>
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h2>${t.name}</h2>
+            <button type="button" class="copy-btn" aria-label="Copy ${t.code}">Copy ${t.code}</button>
+          </div>
+          <p class="pitch">${t.pitch}</p>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">Palette</span><span class="swatches">${swatchesHtml}</span></div>
+            <div class="meta-row"><span class="meta-label">Type</span><span class="meta-val">${t.fonts}</span></div>
+            <div class="meta-row"><span class="meta-label">Motion</span><span class="meta-val">${t.motion}</span></div>
+          </div>
+        </div>
+      `;
+      card.querySelector('.thumb-btn').addEventListener('click', () => openLightbox(idx));
+      card.querySelector('.copy-btn').addEventListener('click', (e) => copyText(t.code, e.currentTarget));
+      grid.appendChild(card);
+    });
+
+    document.getElementById('lb-prev').addEventListener('click', () => openLightbox(activeIdx - 1));
+    document.getElementById('lb-next').addEventListener('click', () => openLightbox(activeIdx + 1));
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    lbCopy.addEventListener('click', () => copyText(TEMPLATES[activeIdx].code, lbCopy));
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+
+    window.addEventListener('keydown', (e) => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') openLightbox(activeIdx + 1);
+      else if (e.key === 'ArrowLeft') openLightbox(activeIdx - 1);
+    });
+  </script>
+</body>
+</html>
